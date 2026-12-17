@@ -1,0 +1,83 @@
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* 60% Dominant Neutral Canvas */
+  --bg-canvas: #f7f7f5;
+  /* 30% Structural Surfaces */
+  --bg-surface: #efefe9;
+  --bg-elevated: #fbfbf9;
+  --bg-glass: rgba(247, 247, 245, 0.9);
+  --bg-hover: rgba(11, 11, 12, 0.032);
+
+  /* Typography & Ink */
+  --text-primary: #0b0b0c;
+  --text-secondary: #3e3e44;
+  --text-muted: #595960;
+  --text-inverse: #f7f7f5;
+
+  /* Architectural Silver Hairlines */
+  --border-hairline: #d8d8d1;
+  --border-strong: #9f9f96;
+  --grid-line: rgba(11, 11, 12, 0.055);
+  --radial-accent: rgba(11, 11, 12, 0.045);
+  --spotlight-glow: rgba(11, 11, 12, 0.075);
+
+  /* 10% High-Intent Interactive Ink */
+  --accent: #0b0b0c;
+  --accent-hover: #242429;
+  --accent-contrast: #f7f7f5;
+
+  /* Semantic States (always paired with icons & explicit labels) */
+  --status-success: #166534;
+  --status-success-bg: rgba(22, 101, 52, 0.06);
+  --status-success-border: rgba(22, 101, 52, 0.35);
+  --status-error: #b91c1c;
+  --status-error-bg: rgba(185, 28, 28, 0.06);
+  --status-error-border: rgba(185, 28, 28, 0.35);
+
+  /* Typography Scale */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Zero-Radius Swiss Structural Geometry */
+  --container-max: 1240px;
+  --nav-height: 64px;
+  --radius-none: 0px;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #09090b;
+  --bg-surface: #111114;
+  --bg-elevated: #0d0d10;
+  --bg-glass: rgba(9, 9, 11, 0.9);
+  --bg-hover: rgba(244, 244, 242, 0.04);
+
+  --text-primary: #f4f4f2;
+  --text-secondary: #b8b8c0;
+  --text-muted: #8d8d97;
+  --text-inverse: #09090b;
+
+  --border-hairline: #232329;
+  --border-strong: #464652;
+  --grid-line: rgba(244, 244, 242, 0.055);
+  --radial-accent: rgba(244, 244, 242, 0.05);
+  --spotlight-glow: rgba(244, 244, 242, 0.085);
+
+  --accent: #f4f4f2;
+  --accent-hover: #dcdcd7;
+  --accent-contrast: #09090b;
+
+  --status-success: #4ade80;
+  --status-success-bg: rgba(74, 222, 128, 0.08);
+  --status-success-border: rgba(74, 222, 128, 0.36);
+  --status-error: #f87171;
+  --status-error-bg: rgba(248, 113, 113, 0.08);
+  --status-error-border: rgba(248, 113, 113, 0.36);
+}
