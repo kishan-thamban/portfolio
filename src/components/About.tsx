@@ -77,7 +77,17 @@ export function About() {
               </motion.div>
               <motion.div className="about-ledger-row" variants={rowVariants}>
                 <span className="about-ledger-label">Discipline</span>
-                <span className="about-ledger-value">AI / ML</span>
+                <span className="about-ledger-value">
+                  {['Software Development', 'Full-Stack Engineering', 'AI/ML'].map((item, i, all) => (
+                    <span key={item}>
+                      <span style={{ whiteSpace: 'nowrap' }}>
+                        {item}
+                        {i < all.length - 1 ? '\u00A0·' : null}
+                      </span>
+                      {i < all.length - 1 ? ' ' : null}
+                    </span>
+                  ))}
+                </span>
               </motion.div>
             </motion.aside>
 

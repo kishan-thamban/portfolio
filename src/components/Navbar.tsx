@@ -75,7 +75,7 @@ export function Navbar({
             className="navbar-brand"
             onClick={(e) => handleLinkClick(e, 'home')}
           >
-            {PORTFOLIO_PROFILE.name}
+            <span>{PORTFOLIO_PROFILE.name}</span>
           </a>
 
           <nav className="navbar-links" aria-label="Primary navigation">

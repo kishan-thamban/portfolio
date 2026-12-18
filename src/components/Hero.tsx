@@ -39,6 +39,17 @@ const itemVariants: Variants = {
   },
 };
 
+const titleWordVariants: Variants = {
+  hidden: { y: '105%' },
+  visible: {
+    y: '0%',
+    transition: {
+      duration: 0.9,
+      ease: [0.16, 1, 0.3, 1],
+    },
+  },
+};
+
 const railNavVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
@@ -65,6 +76,7 @@ const railItemVariants: Variants = {
 export function Hero({ onExploreProjects, onGetInTouch, onNavigateSection }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const nameWords = PORTFOLIO_PROFILE.name.split(' ').filter(Boolean);
 
   const pointerX = useMotionValue(-999);
   const pointerY = useMotionValue(-999);
@@ -80,6 +92,56 @@ export function Hero({ onExploreProjects, onGetInTouch, onNavigateSection }: Her
     pointerY.set(rect.height * 0.36);
   }, [prefersReducedMotion, pointerX, pointerY]);
 
+  const glassRef = useRef<HTMLSpanElement>(null);
+  const glassFrameRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (glassFrameRef.current !== null) {
+        cancelAnimationFrame(glassFrameRef.current);
+      }
+    };
+  }, []);
+
+  const updateGlassLight = (clientX: number, clientY: number) => {
+    const glass = glassRef.current;
+    if (!glass) {
+      return;
+    }
+    if (glassFrameRef.current !== null) {
+      cancelAnimationFrame(glassFrameRef.current);
+    }
+    glassFrameRef.current = requestAnimationFrame(() => {
+      const rect = glass.getBoundingClientRect();
+      const relX = (clientX - rect.left) / rect.width;
+      const relY = (clientY - rect.top) / rect.height;
+      const clamp = (value: number, min: number, max: number) =>
+        Math.min(max, Math.max(min, value));
+
+      const dx = clientX - (rect.left + rect.width / 2);
+      const dy = clientY - (rect.top + rect.height / 2);
+      const reach = Math.max(rect.width, rect.height) * 1.1;
+      const intensity = clamp(1 - Math.hypot(dx, dy) / reach, 0.2, 1);
+
+      glass.style.setProperty('--glass-x', `${clamp(relX * 100, -30, 130)}%`);
+      glass.style.setProperty('--glass-y', `${clamp(relY * 100, -40, 140)}%`);
+      glass.style.setProperty('--glass-i', intensity.toFixed(3));
+    });
+  };
+
+  const resetGlassLight = () => {
+    const glass = glassRef.current;
+    if (!glass) {
+      return;
+    }
+    if (glassFrameRef.current !== null) {
+      cancelAnimationFrame(glassFrameRef.current);
+    }
+    glass.style.removeProperty('--glass-x');
+    glass.style.removeProperty('--glass-y');
+    glass.style.removeProperty('--glass-i');
+  };
+
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
     if (prefersReducedMotion || event.pointerType === 'touch' || !sectionRef.current) {
       return;
@@ -87,6 +149,7 @@ export function Hero({ onExploreProjects, onGetInTouch, onNavigateSection }: Her
     const rect = sectionRef.current.getBoundingClientRect();
     pointerX.set(event.clientX - rect.left);
     pointerY.set(event.clientY - rect.top);
+    updateGlassLight(event.clientX, event.clientY);
   };
 
   return (
@@ -96,6 +159,7 @@ export function Hero({ onExploreProjects, onGetInTouch, onNavigateSection }: Her
       className="hero-section"
       aria-labelledby="hero-heading"
       onPointerMove={handlePointerMove}
+      onPointerLeave={resetGlassLight}
     >
       <div className="hero-grid-backdrop" aria-hidden="true" />
       <div className="hero-radial-accent" aria-hidden="true" />
@@ -116,9 +180,22 @@ export function Hero({ onExploreProjects, onGetInTouch, onNavigateSection }: Her
                 <span>{PORTFOLIO_PROFILE.location}</span>
               </motion.div>
 
-              <motion.h1 id="hero-heading" className="hero-title" variants={itemVariants}>
-                {PORTFOLIO_PROFILE.name}
-              </motion.h1>
+              <h1 id="hero-heading" className="hero-title" aria-label={PORTFOLIO_PROFILE.name}>
+                {nameWords.map((word, index) => {
+                  const isGlassWord = index === nameWords.length - 1 && nameWords.length > 1;
+                  return (
+                  <span key={word} className="hero-title-line" aria-hidden="true">
+                    <motion.span
+                      ref={isGlassWord ? glassRef : undefined}
+                      className={`hero-title-word${isGlassWord ? ' hero-title-sheen' : ''}`}
+                      variants={titleWordVariants}
+                    >
+                      {word}
+                    </motion.span>
+                  </span>
+                  );
+                })}
+              </h1>
 
               <motion.p className="hero-headline" variants={itemVariants}>
                 {PORTFOLIO_PROFILE.headline}
@@ -160,6 +237,10 @@ export function Hero({ onExploreProjects, onGetInTouch, onNavigateSection }: Her
               variants={itemVariants}
               aria-label="Portfolio index"
             >
+              <div className="hero-rail-head" aria-hidden="true">
+                <span>Index</span>
+                <span className="hero-rail-dot" />
+              </div>
               <div className="hero-rail-block">
                 <span className="hero-rail-label">Institution</span>
                 <span className="hero-rail-value">{EDUCATION.institution}</span>
@@ -187,7 +268,7 @@ export function Hero({ onExploreProjects, onGetInTouch, onNavigateSection }: Her
                     }}
                   >
                     <span className="hero-rail-num">{item.index}</span>
-                    <span>{item.label}</span>
+                    <span className="hero-rail-text">{item.label}</span>
                   </motion.a>
                 ))}
               </motion.nav>
@@ -198,7 +279,10 @@ export function Hero({ onExploreProjects, onGetInTouch, onNavigateSection }: Her
             <HairlineRule />
             <div className="hero-bottom-bar-inner">
               <span>Computer Science &amp; Engineering</span>
-              <span>Scroll to explore</span>
+              <span className="hero-scroll-cue">
+                <span className="hero-scroll-track" aria-hidden="true" />
+                <span>Scroll to explore</span>
+              </span>
             </div>
           </motion.div>
         </motion.div>

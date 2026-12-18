@@ -74,6 +74,7 @@ export function ProjectCard({ project, delayIndex = 0 }: ProjectCardProps) {
             <span className="project-index">{project.index}</span>
             <span className="section-divider-tick" aria-hidden="true">/</span>
             <span>{project.categoryLabel}</span>
+            <span className="project-badge">Flagship</span>
           </div>
 
           <a
