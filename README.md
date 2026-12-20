@@ -1,4 +1,4 @@
-# Kishan Thamban — Developer Portfolio
+# Kishan Thamban â€” Developer Portfolio
 
 Personal developer portfolio for Kishan Thamban, built with React, TypeScript, and Vite.
 
