@@ -1,16 +1,16 @@
-# Kishan Thamban — Developer Portfolio
+# Kishan Thamban � Developer Portfolio
 
-Personal portfolio website for **Kishan Thamban**, built with React, Vite, TypeScript, Custom CSS, Framer Motion, and Lucide React.
+Personal developer portfolio for Kishan Thamban, built with React, TypeScript, and Vite.
 
-## Tech Stack
+## Stack
 
-- **Framework**: React 19 + Vite + TypeScript
-- **Styling**: Modular Custom CSS (`src/styles/tokens.css`, `base.css`, `layout.css`, `sections.css`) with CSS custom properties for light/dark themes (no Tailwind CSS)
-- **Motion**: Framer Motion (`MotionConfig reducedMotion="user"`)
-- **Icons**: Lucide React
-- **Contact Form**: Formspree via `VITE_FORMSPREE_ENDPOINT`
+- **Frontend:** React 19, TypeScript, Vite
+- **Styling:** Custom CSS (`src/styles/`) using CSS custom properties for light and dark themes
+- **Animation:** Framer Motion (configured with `reducedMotion="user"`)
+- **Icons:** Lucide React
+- **Contact Form:** Formspree via `VITE_FORMSPREE_ENDPOINT`
 
-## Local Setup
+## Getting Started
 
 1. Install dependencies:
 
@@ -18,7 +18,7 @@ Personal portfolio website for **Kishan Thamban**, built with React, Vite, TypeS
    npm install
    ```
 
-2. Create a local environment file from `.env.example`:
+2. Create a `.env` file from `.env.example` and add your Formspree endpoint:
 
    ```bash
    cp .env.example .env
@@ -30,92 +30,61 @@ Personal portfolio website for **Kishan Thamban**, built with React, Vite, TypeS
    npm run dev
    ```
 
-   Open `http://localhost:3000` in your browser.
+   The app runs at `http://localhost:3000`.
 
-## Available Commands
+## Scripts
 
-- `npm run dev` — Start Vite development server on port 3000
-- `npm run build` — Build production static bundle into `dist/`
+- `npm run dev` — Start the Vite dev server on port 3000
+- `npm run build` — Build the production bundle into `dist/`
 - `npm run preview` — Preview the production build locally
 - `npm run lint` — Run TypeScript type checking (`tsc --noEmit`)
 
-## Project Architecture
+## Project Structure
 
 ```text
-index.html                  SEO metadata, Google Fonts, typographic SVG favicon, pre-paint theme script
+index.html                  Metadata, Google Fonts, favicon, and initial theme script
 public/
-  robots.txt                Crawler directives
-  sitemap.xml               Static sitemap entry
+  robots.txt                Crawler rules
+  sitemap.xml               Static sitemap
 src/
-  data/
-    portfolioData.ts        Centralized typed content for profile, projects, skills, education, and navigation
+  data/portfolioData.ts     Profile info, projects, skills, education, and nav items
   hooks/
-    useTheme.ts             Light/dark state synced with localStorage and document[data-theme]
-    useScrollNavigation.ts  Scroll-direction navbar visibility, active section tracking, and back-to-top trigger
+    useTheme.ts             Light/dark theme state synced with localStorage
+    useScrollNavigation.ts  Scroll-based navbar visibility and active section tracking
   styles/
-    tokens.css              Light & dark color tokens, font families, and timing curves
-    base.css                Reset, typography rules, focus outlines, and reduced-motion rules
-    layout.css              Container, editorial section headers, and button system
-    sections.css            Component and section-specific styles
-  components/
-    Navbar.tsx              Fixed hide-on-scroll-down / show-on-scroll-up header and accessible mobile drawer
-    ThemeToggle.tsx         Light/dark toggle control
-    HairlineRule.tsx        Animated horizontal hairline draw-in divider
-    Hero.tsx                Animated hairline grid hero with primary navigation actions and index rail
-    About.tsx               Editorial lead statement and bio split
-    Projects.tsx            Flagship broadsheet and asymmetric secondary project grid
-    ProjectCard.tsx         Project showcase card (interactive Baseline AI tabs and secondary cells)
-    Skills.tsx              Six-domain architectural specification matrix
-    Education.tsx           Academic background ledger
-    Contact.tsx             Formspree contact form with validation, status announcements, and Copy Email button
-    Footer.tsx              Site footer with copyright and profile links
-    BackToTop.tsx           Scroll-triggered return-to-top button
-  App.tsx                   Top-level section composition and MotionConfig wrapper
+    tokens.css              Theme color tokens, typography, and timing variables
+    base.css                Base styles, typography, focus states, and reduced-motion rules
+    layout.css              Container, section headers, and button styles
+    sections.css            Section and component styles
+  components/               Page sections and UI components (Hero, About, Projects, Skills, Education, Contact, etc.)
+  App.tsx                   Main layout and section composition
+  main.tsx                  Application entry point
 ```
 
-## Configuring Formspree
+## Contact Form Setup
 
-1. Sign in or create a free account at [https://formspree.io](https://formspree.io).
-2. Create a new form and set its notification email to `kishanthamban@gmail.com`.
-3. Copy the generated form endpoint URL (for example, `https://formspree.io/f/xxxxxxxx`).
-4. Add it to your local `.env` file:
+The contact form in `src/components/Contact.tsx` submits directly to Formspree using the `VITE_FORMSPREE_ENDPOINT` environment variable.
+
+1. Create a form at [formspree.io](https://formspree.io) and copy its endpoint URL.
+2. Set `VITE_FORMSPREE_ENDPOINT` in your local `.env` file:
 
    ```env
-   VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/xxxxxxxx
+   VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/your_form_id
    ```
 
-5. Restart `npm run dev` (or redeploy) so Vite picks up the environment variable.
+3. Restart the dev server if it is already running.
 
-## Deploying to Vercel
+If `VITE_FORMSPREE_ENDPOINT` is not set, the form displays a fallback message with the direct contact email.
 
-1. Push this repository to GitHub.
-2. Import the repository into [Vercel](https://vercel.com).
-3. Keep the default Vite preset:
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-4. In Vercel Project Settings → **Environment Variables**, add:
-   - Key: `VITE_FORMSPREE_ENDPOINT`
-   - Value: your Formspree endpoint URL
-5. Deploy. Once live, you can optionally update `public/sitemap.xml` and `public/robots.txt` with your production URL.
+## Updating Content
 
-## Editing Portfolio Content
+Portfolio copy, project entries, skills, education details, and social links are stored in `src/data/portfolioData.ts`. Updating that file updates the site without needing to touch component logic.
 
-All portfolio copy—bio paragraphs, project entries, feature lists, technology stacks, skills, education details, and social links—lives in `src/data/portfolioData.ts`. Update that file directly to add new projects or revise details without modifying component logic.
+## Deployment (Vercel)
 
-## Adding a Resume Download Button Later
+This project is set up to deploy as a static Vite site on Vercel:
 
-When you are ready to include a resume:
+1. Import the repository into Vercel using the Vite framework preset (`npm run build`, output directory `dist`).
+2. Add `VITE_FORMSPREE_ENDPOINT` under **Project Settings → Environment Variables**.
+3. Deploy. If using a custom domain, update `public/sitemap.xml` with the production URL.
 
-1. Place your PDF file in `public/resume.pdf` (so Vite serves it at `/resume.pdf`).
-2. Add a `resumeUrl: '/resume.pdf'` field to `PORTFOLIO_PROFILE` in `src/data/portfolioData.ts`.
-3. In `src/components/Hero.tsx` (inside `.hero-actions`) or `src/components/About.tsx`, add an anchor button:
-
-   ```tsx
-   <a
-     href={PORTFOLIO_PROFILE.resumeUrl}
-     download="Kishan_Thamban_Resume.pdf"
-     className="btn btn-subtle"
-   >
-     <span>Download Resume</span>
-   </a>
-   ```
