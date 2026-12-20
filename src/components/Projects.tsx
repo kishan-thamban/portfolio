@@ -23,7 +23,7 @@ export function Projects() {
                 Featured Projects
               </h2>
               <p className="section-lead">
-                Applied systems spanning experimental behavioral AI, full-stack demand forecasting, and local network engineering.
+                Projects across computer vision, full-stack web development, and desktop networking.
               </p>
             </div>
           </div>

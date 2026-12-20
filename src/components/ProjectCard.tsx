@@ -101,7 +101,7 @@ export function ProjectCard({ project, delayIndex = 0 }: ProjectCardProps) {
             </div>
 
             <div className="flagship-status-callout">
-              <span className="project-sublabel">Research Status</span>
+              <span className="project-sublabel">Project Status</span>
               <p className="flagship-status-text">{project.status}</p>
             </div>
           </div>
